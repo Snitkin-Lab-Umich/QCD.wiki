@@ -12,10 +12,10 @@ The summary function merges the following data sources:
 - **MLST**: Multi-locus sequence typing results.
 - **MultiQC FastQC**: Raw and trimmed read quality metrics.
 - **QUAST**: Assembly quality metrics (N50, total length).
-- **Contig Distribution**: Number of contigs per sample.
+- **Contig distribution**: Number of contigs per sample.
 - **Skani**: Closest reference genome and species assignment.
-- **Genome Size Table**: Reference genome sizes for length checks.
-- **Failed Samples**: Optionally, samples that failed coverage or assembly.
+- **Genome size table**: Reference genome sizes for length checks.
+- **Failed samples**: Optionally, samples that failed coverage or assembly.
 
 ## Output Columns 
 
