@@ -49,15 +49,17 @@ The summary function merges the following data sources:
 | **Species**                          | Species assignment based on reference.                                                       |
 
 ## QC Check Logic
+Only samples meeting the criteria below are marked as **PASS**; otherwise, they are marked as **FAIL**.
+- Coverage must be greater than 20×.
+- The number of contigs (from [QUAST](https://github.com/ablab/quast)) must be > 10 and < 500.
+The final summary report includes key quality control (QC) metrics for each sample:
+- Assembly length is within ±15% of the expected species genome size
 
-A sample is marked as **FAIL** if any of the following conditions are met:
-- `Total # of contigs` > `max_contigs` (from config)
-- `Total # of contigs` < `min_contigs` (from config)
-- `Coverage` < `coverage` (from config)
-- Assembly length is not within ±15% of the expected species genome size
-- Missing contig or assembly length information
+<!-- **Coverage** is extracted from [fastq-scan](https://github.com/rpetit3/fastq-scan)
+This estimates the sequencing depth for each assembly. -->
 
-Otherwise, the sample is marked as **PASS**.
+These values are found in the columns **Total # of contigs** , **coverage** and **qc_check** in the final summary file (`{prefix}_report.csv`).
+
 
 ## Additional Notes
 
